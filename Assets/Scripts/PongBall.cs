@@ -11,19 +11,12 @@ public class PongBall : MonoBehaviour
     [SerializeField] float maxSpeed = 12f;
     float currentSpeed;
 
-    void Start()
+    void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         currentSpeed = startSpeed;
     }
 
-    void OnEnable()
-    {
-        if (rb == null)
-        {
-            rb = GetComponent<Rigidbody2D>();
-        }
-    }
 
     Vector2 GenerateRandomDirection()
     {
